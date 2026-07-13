@@ -8,8 +8,8 @@ architecture with separate **write-service** (commands) and **read-service**
 
 ```
 ┌───────────────┐  writes   ┌────────────┐  WAL   ┌───────────┐  events  ┌────────────┐  consume  ┌──────────────┐  writes  ┌─────────┐
-│  Write Service │ ────────▶ │ PostgreSQL │ ─────▶ │ Debezium  │ ───────▶ │   Kafka    │ ────────▶ │ Read Service │ ───────▶ │ MongoDB │
-│   (FastAPI)    │           │  (source)  │        │ Connector │          │  (broker)  │           │  (FastAPI)   │          │ (read)  │
+│  Write Service│ ───────▶ │ PostgreSQL | ─────▶ │ Debezium  │ ───────▶│   Kafka    │ ────────▶ │ Read Service │ ───────▶│ MongoDB │
+│   (FastAPI)   │           │  (source)  │        │ Connector │          │  (broker)  │           │  (FastAPI)   │          │ (read)  │
 └───────────────┘           └────────────┘        └───────────┘          └────────────┘           └──────────────┘          └─────────┘
 ```
 
